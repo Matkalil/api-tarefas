@@ -1,14 +1,10 @@
-export interface Tarefa {
-    id: number;
-    titulo: string;
-    concluida: boolean;
-}
+import type { Tarefa } from '../entities/Tarefa.js';
 
 export type NovaTarefa = Pick<Tarefa, 'titulo'>;
 
-export type AtualizarTarefa = Partial<Omit<Tarefa, 'id'>>;
+export type SubstituirTarefa = Pick<Tarefa, 'titulo' | 'concluida'>;
 
-export type SubstituirTarefa = Omit<Tarefa, 'id'>;
+export type AtualizarTarefa = Partial<SubstituirTarefa>;
 
 export interface RespostaPaginada<T> {
     dados: T[];
