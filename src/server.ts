@@ -3,9 +3,14 @@ import app from './app.js';
 
 const PORT = Number(process.env.PORT ?? 3000);
 
-await AppDataSource.initialize();
-console.log('Banco de dados conectado');
+try {
+  await AppDataSource.initialize();
+  console.log('Banco de dados conectado');
 
-app.listen(PORT, () => {
+  app.listen(PORT, () => {
     console.log(`API na porta ${PORT}`);
-});
+  });
+} catch (error) {
+  console.error('Erro ao conectar com o banco de dados', error);
+  process.exit(1);
+}
